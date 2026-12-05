@@ -24,6 +24,17 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 @supports (width:1cqw){.gallery-page .gallery-area{--tile:min(56px,calc((100cqw - 32px)/5 - 8px))}}
 @media(max-height:650px){.top{padding-top:9px;padding-bottom:8px}.progress{margin-top:7px}.footer{padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom))}.footer-note{margin-top:4px}.content{padding-top:9px;padding-bottom:9px}.screen.active{gap:8px}.art{max-width:215px}.wide-art{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* 最終頁：移除齒輪示意圖，保留完整參數，提升閱讀性 */
+.final-specs.active{gap:14px}
+.final-specs .specs{padding:12px 14px}
+.final-specs h3{font-size:14px;color:var(--gold);margin-bottom:6px}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.final-specs .info-row{display:grid;grid-template-columns:1fr;gap:2px;align-content:start;padding:6px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.4}
+.final-specs .info-row strong{text-align:left;font-size:16px;white-space:nowrap}
+.final-specs .info-row:last-child{border-bottom:1px solid var(--line)}
+.final-specs .restart{min-height:40px;padding:8px;font-size:13px}
+@media(max-height:650px){.final-specs.active{gap:7px}.final-specs .specs{padding:7px 10px}.final-specs .info-row{padding:3px 0;gap:1px}.final-specs .info-row strong{font-size:14px}.final-specs .restart{min-height:34px}}
 </style>
 </head>
 <body>
@@ -61,10 +72,14 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <section class="screen" id="p7"><div class="heading"><span class="kicker">STEP 04 / CURVE SHAPE</span><h2>雕塑花瓣的輪廓</h2><p class="lead" id="previewType"></p></div><div class="art"><canvas id="previewCanvas" width="900" height="900"></canvas><div class="art-meta"><span>LIVE GEOMETRY</span><span id="previewMeta"></span></div></div><div class="switch"><button id="fullBtn" onclick="setPreview('full')">完整圖形</button><button id="tipBtn" onclick="setPreview('tip')">尖端放大</button></div><div class="panel"><div class="value-row"><label for="shapeSlider">圓弧程度</label><span class="value" id="shapeValue"></span></div><input id="shapeSlider" type="range" min="0" max="100" value="50" step="1" oninput="setRoundness(this.value)"><div class="range-label"><span>較尖銳</span><span>較圓滑</span></div></div><p class="note" id="previewNote"></p></section>
 <!-- 09 作品 -->
 <section class="screen" id="p8"><div class="heading"><span class="kicker">YOUR GEOMETRIC ART</span><h2>你的專屬幾何作品</h2><p class="lead" id="finalType"></p></div><div class="art"><canvas id="finalCanvas" width="1000" height="1000"></canvas><div class="art-meta"><span>FINAL DESIGN</span><span id="finalMeta"></span></div></div><div class="metrics" id="metrics"></div><p class="note" id="finalNote"></p></section>
-<!-- 10 齒輪參數 -->
-<section class="screen" id="p9"><div class="heading"><span class="kicker">TECHNICAL SPECIFICATIONS / 01</span><h2>齒輪設計參數</h2></div><div class="art wide-art"><svg viewBox="0 0 280 135" role="img" aria-label="大小齒輪節圓直徑比較"><circle cx="65" cy="62" r="53" fill="none" stroke="#98702f" stroke-width="1.5" stroke-dasharray="3 2"/><circle id="gearDiagram" cx="208" cy="62" r="20" fill="none" stroke="#708b9a" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M12 62H118" stroke="#98702f"/><path id="gearDiameter" stroke="#708b9a"/><g font-size="11" text-anchor="middle" fill="#686458"><text x="65" y="55">R</text><text x="208" y="55">r</text><text x="65" y="130">大定圓</text><text x="208" y="130">小動圓</text></g></svg></div><div class="panel specs" id="gearInfo"></div></section>
-<!-- 11 製造與 Onshape -->
-<section class="screen" id="p10"><div class="heading"><span class="kicker">TECHNICAL SPECIFICATIONS / 02</span><h2>讓設計成為實體</h2></div><div class="panel specs" id="modelInfo"></div><div class="panel center"><p class="kicker">ONSHAPE / DIGITAL FABRICATION</p><p class="lead">將花瓣數、閉合圈數與圓弧程度帶入對應的 3D 模型。</p></div><p class="note" id="modelNote"></p><button class="btn secondary" onclick="showPage(4)">重新設計另一個圖案</button></section>
+<!-- 10 模型參數與實體製造 -->
+<section class="screen final-specs" id="p9">
+<div class="heading"><span class="kicker">TECHNICAL SPECIFICATIONS / DIGITAL FABRICATION</span><h2>模型參數與實體製造</h2></div>
+<div class="panel specs"><h3>01｜齒輪設計</h3><div class="spec-grid" id="gearInfo"></div></div>
+<div class="panel specs"><h3>02｜製造參數</h3><div class="spec-grid" id="modelInfo"></div></div>
+<p class="note" id="modelNote"></p>
+<button class="btn secondary restart" onclick="showPage(4)">重新設計另一個圖案</button>
+</section>
 </div>
 <footer class="footer"><div class="actions"><button class="btn secondary" id="backBtn" onclick="showPage(app.page-1)">← 返回</button><button class="btn" id="nextBtn" onclick="goNext()"></button></div><p class="footer-note">MATHEMATICS · GEOMETRY · FABRICATION</p></footer>
 </main>
@@ -119,10 +134,10 @@ function drawPreview(){const p=current(),tip=app.preview==='tip'&&!circle(p);$('
 function drawFinal(){const p=current();draw($('finalCanvas'),p);$('finalType').textContent=typeName(p.type);$('finalMeta').textContent=circle(p)?'CIRCLE':p.n+' PETALS';$('metrics').innerHTML=[['目標花瓣',p.n+' 瓣'],['圓弧程度',p.v+'%'],['閉合圈數',loops(p)+' 圈'],['筆孔偏移',p.d.toFixed(3)+' mm']].map(([a,b])=>`<div class="metric"><span>${a}</span><strong>${b}</strong></div>`).join('');$('finalNote').textContent=circle(p)?'100% 時為圓形，不再具有可辨識的花瓣。':'此為依節圓尺寸與筆孔偏移計算的理論圖案。'}
 const mm=x=>x.toFixed(3)+' mm';
 function rows(id,data){$(id).innerHTML=data.map(([a,b])=>`<div class="info-row"><span>${a}</span><strong>${b}</strong></div>`).join('')}
-function drawSpecs(){const p=current(),r=53*p.r/p.R;$('gearDiagram').setAttribute('r',r);$('gearDiameter').setAttribute('d',`M${208-r} 62H${208+r}`);rows('gearInfo',[['大定圓齒數',p.Z+' 齒'],['小動圓齒數',p.z+' 齒'],['齒輪模數',mm(p.m)],['大定圓節圓直徑',mm(2*p.R)],['小動圓節圓直徑',mm(2*p.r)],['中心距（含補償）',mm(p.A)]]);rows('modelInfo',[['齒輪厚度',mm(MODEL.thickness)],['筆孔直徑',mm(MODEL.pen)],['筆孔偏移',mm(p.d)],['保留壁厚',mm(MODEL.wall)],...(p.type==='epi'?[['中心距補償',mm(MODEL.clearance)]]:[]),['閉合圈數組態',p.l+' 圈']]);$('modelNote').textContent=circle(p)?'中心筆孔能否正常建模仍須確認。':'實際製造前請確認齒輪嚙合及列印精度。'}
-const labels=['探索 SPIRO LAB →','探索數學原理 →','查看使用說明 →','開始設計 →','確認類型 →','確認數量 →','確認樣式 →','完成設計 →','查看齒輪參數 →','查看製造參數 →','生成 Onshape 模型 ↗'];
-function showPage(i){if(i<0||i>=labels.length)return;app.page=i;document.querySelectorAll('.screen').forEach((s,j)=>s.classList.toggle('active',i===j));$('pageNo').textContent=String(i+1).padStart(2,'0')+' / 11';$('progress').innerHTML=labels.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');$('backBtn').hidden=i===0;$('nextBtn').textContent=labels[i];if(i===4)selectType(app.type);if(i===5)setPetals(app.n);if(i===6)drawGallery();if(i===7)drawPreview();if(i===8)drawFinal();if(i===9||i===10)drawSpecs();fit()}
-function goNext(){if(app.page===10){openOnshape();return}if(app.page===6)app.preview='full';showPage(app.page+1)}
+function drawSpecs(){const p=current();rows('gearInfo',[['大定圓齒數',p.Z+' 齒'],['小動圓齒數',p.z+' 齒'],['齒輪模數',mm(p.m)],['大定圓節圓直徑',mm(2*p.R)],['小動圓節圓直徑',mm(2*p.r)],['中心距（含補償）',mm(p.A)]]);rows('modelInfo',[['齒輪厚度',mm(MODEL.thickness)],['筆孔直徑',mm(MODEL.pen)],['筆孔偏移',mm(p.d)],['保留壁厚',mm(MODEL.wall)],...(p.type==='epi'?[['中心距補償',mm(MODEL.clearance)]]:[]),['閉合圈數組態',p.l+' 圈']]);$('modelNote').textContent=circle(p)?'按下生成模型將帶入三項組態；中心筆孔仍須確認。':'按下生成模型將帶入三項組態；製造前請確認齒輪嚙合及列印精度。'}
+const labels=['探索 SPIRO LAB →','探索數學原理 →','查看使用說明 →','開始設計 →','確認類型 →','確認數量 →','確認樣式 →','完成設計 →','查看模型參數 →','生成 Onshape 模型 ↗'];
+function showPage(i){if(i<0||i>=labels.length)return;app.page=i;document.querySelectorAll('.screen').forEach((s,j)=>s.classList.toggle('active',i===j));$('pageNo').textContent=String(i+1).padStart(2,'0')+' / '+labels.length;$('progress').innerHTML=labels.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');$('backBtn').hidden=i===0;$('nextBtn').textContent=labels[i];if(i===4)selectType(app.type);if(i===5)setPetals(app.n);if(i===6)drawGallery();if(i===7)drawPreview();if(i===8)drawFinal();if(i===9)drawSpecs();fit()}
+function goNext(){if(app.page===labels.length-1){openOnshape();return}if(app.page===6)app.preview='full';showPage(app.page+1)}
 function buildURL(type,n,l,v){const url=new URL(URLS[type]);url.searchParams.set('configuration',`loopcount=${l.toFixed(1)};petals=${n.toFixed(1)};roundness=${v.toFixed(1)}`);url.searchParams.set('renderMode','0');return url.toString()}
 function openOnshape(){const p=current();if(!validLoops(p.n).includes(p.l)||!Number.isInteger(p.v)||p.v<0||p.v>100||p.Z>MODEL.maxTeeth||p.z>MODEL.maxTeeth||p.maxD<0||!Number.isFinite(p.d)){alert('參數不在有效範圍。');return}if(circle(p)&&!confirm('100% 時圖形為圓形，中心筆孔仍須確認。是否繼續？'))return;window.open(buildURL(p.type,p.n,p.l,p.v),'_blank','noopener')}
 // 介紹頁及品牌圖案。
