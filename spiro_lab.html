@@ -6,186 +6,134 @@
 <title>SPIRO LAB PRO｜幾何設計研究室</title>
 <style>
 :root{--bg:#0c1522;--navy:#101d2e;--panel:#1a2b40;--gold:#dfbd81;--paper:#f5f1e8;--ink:#f6f2eb;--muted:#b2c1d0;--line:#34465b}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 10%,#293c50,transparent 60%),var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
-button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:active{transform:scale(.98)}h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.2;letter-spacing:-.04em}h2{font-size:25px;line-height:1.3}h3{font-size:15px}em{font-style:normal;color:var(--gold)}[hidden]{display:none!important}
-.phone{width:390px;max-width:100%;height:min(844px,calc(100vh - 24px));height:min(844px,calc(100dvh - 24px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:linear-gradient(150deg,#192a3e,var(--navy) 52%);box-shadow:0 28px 90px #0006}
-.top{flex:none;padding:19px 22px 13px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.brand svg{width:34px;height:34px;flex:none}.brand strong{display:block;font-size:18px;color:var(--gold);letter-spacing:.11em;line-height:1.1}.brand small,.page-no{color:var(--muted);font-size:10px;letter-spacing:.08em}.page-no{margin-left:auto;white-space:nowrap}.progress{display:flex;gap:4px;margin-top:13px}.progress i{height:3px;flex:1;background:#3b4d62;border-radius:4px}.progress i.on{background:var(--gold)}
-.content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526379 transparent;padding:21px 22px 15px}.screen{display:none}.screen.active{display:flex;flex-direction:column;gap:13px}.heading{display:grid;gap:6px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.14em}.lead{color:var(--muted);font-size:13px;line-height:1.7}.note{color:var(--muted);font-size:11px;line-height:1.65}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.feature+.feature{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.feature p{font-size:12px;color:var(--muted);margin-top:4px}.feature b{color:var(--gold);font-size:11px}.equation{color:var(--gold);font:17px Georgia,serif;text-align:center;padding:10px 0}.flow{display:grid;gap:7px}.flow .panel{padding:10px 12px}.flow p{font-size:12px;color:var(--muted)}
-.art{background:var(--paper);color:#59626c;border-radius:17px;padding:9px;box-shadow:0 6px 18px #0002;width:100%;max-width:270px;align-self:center}.art canvas{display:block;width:100%;height:auto;aspect-ratio:1}.art-meta{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #d4cec2;padding:7px 4px 2px;font-size:9px;letter-spacing:.04em}.compact{max-width:248px}
-.choice{display:grid;grid-template-columns:110px minmax(0,1fr);gap:13px;align-items:center;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px}.choice:hover,.choice.selected,.style-card.selected{border-color:var(--gold)}.choice canvas,.style-card canvas{width:100%;height:auto;background:var(--paper);border-radius:10px;display:block}.choice small{color:var(--gold);font-size:9px}.choice h3{font-size:18px;margin:4px 0}.choice p{color:var(--muted);font-size:12px}.number-row,.value-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.number-input{width:105px;color:var(--gold);background:transparent;border:0;border-bottom:1px solid var(--gold);font-size:38px;text-align:center;font-weight:650}.error{font-size:12px;color:#ffb9af;min-height:18px}.tag{color:var(--gold);font-size:11px}.value{font-size:25px;color:var(--gold);font-weight:650;font-variant-numeric:tabular-nums}.control{display:grid;gap:7px}input[type=range]{width:100%;accent-color:var(--gold);margin:3px 0}.range-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.style-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--ink);padding:8px;text-align:left}.style-card.selected{box-shadow:inset 0 0 0 1px var(--gold)}.style-title{display:flex;justify-content:space-between;color:var(--gold);font-size:12px;font-weight:700;margin-top:6px}.style-card small{display:block;color:var(--muted);font-size:10px}.switch{display:flex;gap:4px;background:#0c1826;padding:4px;border-radius:10px}.switch button{flex:1;padding:8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:12px}.switch button.selected{color:var(--gold);background:#2a3b50;border-color:#53647a}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 11px}.metric span{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;color:var(--gold);font-size:21px}.specs{padding:5px 13px}.info-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.info-row strong{color:var(--ink);text-align:right}.info-row:last-child{border:0}
-.footer{flex:none;padding:12px 22px 17px;border-top:1px solid var(--line);background:var(--navy)}.actions{display:flex;gap:9px}.btn{border:1px solid var(--gold);border-radius:10px;background:var(--gold);color:#142236;padding:11px 12px;min-height:44px;font-weight:700;font-size:13px;flex:1}.btn.secondary{background:transparent;border-color:#53647a;color:var(--ink);flex:0 0 auto;min-width:75px}.btn:hover{filter:brightness(1.08)}.footer-note{font-size:9px;letter-spacing:.08em;color:var(--muted);text-align:center;margin-top:9px}
-@media(max-width:430px){.phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}.footer{padding-bottom:max(17px,env(safe-area-inset-bottom))}.top{padding-top:max(19px,env(safe-area-inset-top))}}
-@media(max-width:350px){.content,.top,.footer{padding-left:15px;padding-right:15px}.choice{grid-template-columns:85px minmax(0,1fr)}h1{font-size:31px}h2{font-size:23px}}
-
-/* 第 6 頁：選取卡片微放大，不改變雙欄格線或繪圖公式。 */
-#screen-5 .gallery{gap:12px;padding:4px 3px}
-#screen-5 .style-card{position:relative;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;align-self:stretch}
-#screen-5 .style-card.selected{transform:scale(1.035);z-index:1;background:#25364a;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 5px 16px #0004}
-#screen-5 .style-title{align-items:center;gap:3px;min-height:19px}
-#screen-5 .selection-mark{font-size:10px;font-weight:700;white-space:nowrap;color:#142236;background:var(--gold);border-radius:4px;padding:1px 4px;visibility:hidden}
-#screen-5 .style-card.selected .selection-mark{visibility:visible}
-@media(prefers-reduced-motion:reduce){#screen-5 .style-card{transition:none}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 10%,#293c50,transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.2}h2{font-size:25px;line-height:1.28}h3{font-size:14px}em{font-style:normal;color:var(--gold)}[hidden]{display:none!important}
+.phone{width:min(390px,100%);height:min(844px,calc(100dvh - 20px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(150deg,#192a3e,var(--navy) 52%);box-shadow:0 28px 90px #0006}
+.top{flex:none;padding:16px 20px 12px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px}.brand svg{width:34px;height:34px;flex:none}.brand strong{display:block;color:var(--gold);font-size:18px;letter-spacing:.1em;line-height:1.15}.brand small,.page-no{font-size:10px;color:var(--muted);letter-spacing:.07em}.page-no{margin-left:auto;white-space:nowrap}.progress{display:flex;gap:4px;margin-top:11px}.progress i{flex:1;height:3px;border-radius:4px;background:var(--line)}.progress i.on{background:var(--gold)}
+.content{flex:1;min-height:0;position:relative;overflow:hidden;padding:16px 20px}.screen{display:none;width:100%;transform-origin:top center}.screen.active{display:flex;flex-direction:column;gap:12px}.heading{display:grid;gap:5px}.kicker{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.12em}.lead{color:var(--muted);font-size:13px;line-height:1.6}.note{color:var(--muted);font-size:11px;line-height:1.5}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.feature+.feature{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}.feature h3{color:var(--gold)}.feature p{font-size:12px;color:var(--muted);margin-top:3px}.flow{display:grid;gap:6px}.flow .panel{padding:9px 12px}.flow p{font-size:12px;color:var(--muted)}
+.art{background:var(--paper);color:#686458;border-radius:15px;padding:8px;width:100%;max-width:250px;align-self:center}.art canvas{display:block;width:100%;aspect-ratio:1;height:auto}.art-meta{display:flex;justify-content:space-between;border-top:1px solid #d4cec2;padding-top:5px;font-size:9px;gap:5px}.wide-art{max-width:100%;padding:7px}.wide-art svg{display:block;width:100%;height:auto}.equation{text-align:center;color:var(--gold);font:19px Georgia,serif}.symbols{display:grid;gap:3px}.symbol{display:grid;grid-template-columns:29px 1fr;align-items:center;gap:6px;font-size:12px}.symbol b{font:italic 17px Georgia,serif;color:var(--gold)}
+.choice{display:grid;grid-template-columns:108px 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink)}.choice.selected,.style-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.choice canvas{width:100%;height:auto;display:block;background:var(--paper);border-radius:9px}.choice small{color:var(--gold);font-size:10px}.choice h3{font-size:18px;margin:3px 0}.choice p{font-size:12px;color:var(--muted)}
+.value-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.value{font-size:28px;font-weight:700;color:var(--gold)}input[type=range]{display:block;width:100%;accent-color:var(--gold);margin:7px 0}.range-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.switch{display:flex;background:#0c1826;border-radius:9px;padding:4px;gap:4px}.switch button{flex:1;padding:7px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:12px}.switch button.selected{border-color:#53647a;background:#2a3b50;color:var(--gold)}
+/* 交疊頁：所有縮圖一次呈現，放大圖長寬皆為縮圖的三倍 */
+.gallery-page{container-type:inline-size}.gallery-page .gallery-area{--tile:56px;display:grid;gap:9px}.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.style-card{min-width:0;display:grid;justify-items:center;gap:3px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 2px;color:var(--muted);font-size:10px}.style-card canvas{display:block;width:var(--tile);height:var(--tile);max-width:100%;background:var(--paper);border-radius:5px}.style-card.selected{color:var(--gold)}.large-preview{display:grid;justify-items:center;gap:4px}.large-preview canvas{display:block;width:calc(var(--tile)*3);height:calc(var(--tile)*3);background:var(--paper);border-radius:13px}.large-preview strong{color:var(--gold);font-size:16px}.large-preview canvas.pulse{animation:reveal .18s ease-out}@keyframes reveal{from{opacity:.5;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.metric span{display:block;font-size:10px;color:var(--muted)}.metric strong{display:block;color:var(--gold);font-size:20px}.info-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.info-row strong{color:var(--ink);text-align:right}.info-row:last-child{border:0}.specs{padding:4px 12px}.center{text-align:center}
+.footer{flex:none;background:var(--navy);border-top:1px solid var(--line);padding:11px 20px 13px}.actions{display:flex;gap:8px}.btn{min-height:44px;flex:1;border:1px solid var(--gold);border-radius:10px;background:var(--gold);color:#142236;font-size:13px;font-weight:700;padding:10px 11px}.btn.secondary{background:transparent;border-color:#53647a;color:var(--ink);flex:0 0 auto}.footer-note{text-align:center;color:var(--muted);font-size:9px;letter-spacing:.06em;margin-top:7px}
+@media(max-width:430px){.phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}.top{padding-top:max(16px,env(safe-area-inset-top))}.footer{padding-bottom:max(13px,env(safe-area-inset-bottom))}}
+@media(max-width:350px){.gallery-page .gallery-area{--tile:46px}.content,.top,.footer{padding-left:13px;padding-right:13px}.brand strong{font-size:16px}.choice{grid-template-columns:85px 1fr}}
+@supports (width:1cqw){.gallery-page .gallery-area{--tile:min(56px,calc((100cqw - 32px)/5 - 8px))}}
+@media(max-height:650px){.top{padding-top:9px;padding-bottom:8px}.progress{margin-top:7px}.footer{padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom))}.footer-note{margin-top:4px}.content{padding-top:9px;padding-bottom:9px}.screen.active{gap:8px}.art{max-width:215px}.wide-art{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <main class="phone">
-<header class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="logoPath" fill="none" stroke="#dfbd81" stroke-width="1.3"/></svg><div><strong>SPIRO LAB PRO</strong><small>GEOMETRY STUDIO</small></div><span class="page-no" id="pageNo"></span></div><div class="progress" id="progress" aria-hidden="true"></div></header>
+<header class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="logo" fill="none" stroke="#dfbd81" stroke-width="1.3"/></svg><div><strong>SPIRO LAB PRO</strong><small>GEOMETRY STUDIO</small></div><span class="page-no" id="pageNo"></span></div><div class="progress" id="progress"></div></header>
 <div class="content" id="content">
-<section class="screen active" id="screen-0">
-<div class="heading"><span class="kicker">MATHEMATICS × DESIGN</span><h1>讓數學，<br>成為<em>藝術。</em></h1><p class="lead">從旋輪線出發，探索幾何的無限可能。設計專屬圖案，讓數學曲線走向實體。</p></div>
-<div class="art"><canvas id="heroCanvas" width="900" height="900" aria-label="多圈內旋幾何圖形"></canvas><div class="art-meta"><span>HYPOTROCHOID / 011</span><span>STUDY NO. 02</span></div></div>
-<div class="panel"><p class="kicker">YOUR GEOMETRY, YOUR DESIGN</p><p class="lead">內外旋輪線・2–12 瓣・交疊樣式・即時預覽・Onshape 參數化建模</p></div>
+<!-- 01 首頁 -->
+<section class="screen" id="p0">
+<div class="heading"><span class="kicker">MATHEMATICS × DESIGN</span><h1>讓數學，<br>成為<em>藝術。</em></h1><p class="lead">探索旋輪線的無限可能，將幾何美學轉化為專屬的萬花尺。</p></div>
+<div class="art"><canvas id="hero" width="900" height="900" aria-label="內旋幾何作品"></canvas><div class="art-meta"><span>THE ART OF GEOMETRY</span><span>STUDY 02</span></div></div>
+<div class="panel center"><p class="kicker">YOUR GEOMETRY, YOUR DESIGN</p><p class="lead">內外旋・交疊樣式・參數化建模</p></div>
 </section>
-<section class="screen" id="screen-1">
-<div class="heading"><span class="kicker">01 / ABOUT THE PROJECT</span><h2>從幾何到美學</h2><p class="lead">結合數學、幾何藝術與數位製造的萬花尺逆向設計平台。</p></div>
-<div class="panel"><div class="feature"><b>01 / ROLLING CURVES</b><h3>旋輪線的數學原理</h3><p>小動圓沿大定圓內側或外側滾動，動圓上的筆孔描繪出內旋或外旋輪線。</p></div><div class="feature"><b>02 / INVERSE DESIGN</b><h3>從圖案反推齒輪</h3><p>花瓣數控制旋轉對稱性；閉合圈數與筆孔偏移共同影響圖案的交疊結構。</p></div><div class="feature"><b>03 / FABRICATION</b><h3>從數學走向實體</h3><p>以齒數比例與筆孔位置計算模型參數，再帶入 Onshape 供後續製造與實體驗證。</p></div></div>
-<div class="panel"><p class="kicker">THE MATHEMATICS OF CLOSURE</p><div class="equation">R / r = N / L<br>gcd(N, L) = 1</div><p class="note">N 為目標花瓣數，L 為閉合圈數。有效比例須互質。閉合圈數不一定等於視覺層數；筆孔在中心時，圖形退化為圓形。</p></div>
+<!-- 02 專題理念 -->
+<section class="screen" id="p1">
+<div class="heading"><span class="kicker">ABOUT THE PROJECT</span><h2>從幾何轉換到幾何美學</h2><p class="lead">傳統萬花尺透過既有齒輪探索圖案；我們反轉這個過程：先決定想要的圖案，再利用數學推導所需的齒輪。</p></div>
+<div class="art wide-art"><svg viewBox="0 0 300 105" role="img" aria-label="圖案設計到數學反推再到齒輪建模"><path id="introCurve" stroke="#98702f" stroke-width="1.2" fill="none"/><path d="M103 43h24l-5-5m5 5-5 5m53-5h24l-5-5m5 5-5 5" stroke="#98702f" fill="none"/><g fill="#98702f" text-anchor="middle" font-size="16" font-family="Georgia"><text x="151" y="35">R / r</text><text x="151" y="55">N / L</text></g><path id="bigGear" fill="#bfc9c7" stroke="#526b73"/><path id="smallGear" fill="#97aeb9" stroke="#526b73"/><circle cx="248" cy="41" r="2" fill="#f5f1e8"/><g fill="#686458" font-size="11" text-anchor="middle"><text x="55" y="96">圖案設計</text><text x="151" y="96">數學反推</text><text x="244" y="96">齒輪建模</text></g></svg></div>
+<div class="panel"><div class="feature"><h3>01｜幾何美學</h3><p>探索花瓣數、交疊結構與圓弧程度對旋輪線圖案的影響。</p></div><div class="feature"><h3>02｜數學逆向設計</h3><p>運用參數方程式、齒輪比例及最大公因數，反推幾何尺寸。</p></div><div class="feature"><h3>03｜數位製造</h3><p>結合網頁程式、Onshape 參數化建模與 3D 列印，讓數學圖形走向實體。</p></div></div>
 </section>
-<section class="screen" id="screen-2">
-<div class="heading"><span class="kicker">02 / HOW TO USE</span><h2>開始之前</h2><p class="lead">五個設計步驟，從幾何想像到 3D 模型。</p></div>
-<div class="flow"><div class="panel"><h3>01｜選擇旋輪線</h3><p>選擇小齒輪在定圓內側或外側滾動。</p></div><div class="panel"><h3>02｜設定花瓣數</h3><p>輸入 2–12 的整數。</p></div><div class="panel"><h3>03｜選擇交疊樣式</h3><p>系統自動列出有效閉合圈數，直接看圖挑選。</p></div><div class="panel"><h3>04｜調整圓弧程度</h3><p>拖動滑桿調整筆孔偏移。100% 時變成圓形。</p></div><div class="panel"><h3>05｜生成模型</h3><p>確認圖案與齒輪參數，開啟對應的 Onshape 模型。</p></div></div><p class="note">預覽為理論數學模擬；實體效果仍受齒側間隙及列印精度影響。</p>
+<!-- 03 原理與符號 -->
+<section class="screen" id="p2">
+<div class="heading"><span class="kicker">THE MATHEMATICS BEHIND</span><h2>旋輪線的數學原理</h2></div>
+<div class="art wide-art"><svg viewBox="0 0 300 162" role="img" aria-label="內旋定圓動圓及筆孔符號"><circle cx="140" cy="80" r="71" fill="none" stroke="#438c80" stroke-width="1.5"/><path id="mathCurve" stroke="#ad8542" fill="none" stroke-width="1"/><circle cx="190.714" cy="80" r="20.286" stroke="#be7770" stroke-width="1.5" fill="#be7770" fill-opacity=".08"/><path d="M140 80V9M190.714 80V59.714M190.714 80H206.943" stroke="#505f6c" stroke-dasharray="3 2" fill="none"/><circle cx="140" cy="80" r="2.5" fill="#438c80"/><circle cx="190.714" cy="80" r="2.5" fill="#be7770"/><circle cx="206.943" cy="80" r="3" fill="#98702f"/><g font-size="11" font-weight="bold" fill="#394a54"><text x="128" y="42">R</text><text x="195" y="72">r</text><text x="198" y="94">d</text><text x="128" y="93">O</text><text x="180" y="93">C</text><text x="212" y="79">P</text></g><g font-size="10"><text x="24" y="19" fill="#438c80">大定圓</text><text x="222" y="54" fill="#be7770">小動圓</text><text x="222" y="99" fill="#98702f">描繪點</text></g></svg><p class="note center" style="color:#686458">內旋示意：小動圓沿大定圓內側滾動</p></div>
+<div class="panel symbols"><div class="symbol"><b>R</b><span>大定圓節圓半徑</span></div><div class="symbol"><b>r</b><span>小動圓節圓半徑</span></div><div class="symbol"><b>d</b><span>筆孔與小動圓圓心的距離</span></div><div class="symbol"><b>N</b><span>目標花瓣數（旋轉對稱數）</span></div><div class="symbol"><b>L</b><span>非退化曲線完整閉合所需公轉圈數</span></div><p class="note">O：定圓圓心・C：動圓圓心・P：描繪點</p></div>
+<div class="panel"><p class="equation">R / r = N / L<br>gcd(N, L) = 1</p><p class="note center">gcd 為最大公因數。半徑比決定對稱性與閉合週期；筆孔位置影響交疊結構。閉合圈數不等於視覺層數，d = 0 時為圓形。</p></div>
 </section>
-<section class="screen" id="screen-3">
-<div class="heading"><span class="kicker">STEP 01 / CURVE TYPE</span><h2>選擇你的旋輪線</h2><p class="lead">兩種滾動方式，兩種不同的幾何美感。</p></div>
-<button class="choice" id="innerChoice" onclick="selectType('hypo')"><canvas id="innerCanvas" width="500" height="500" aria-label="內旋示意"></canvas><div><small>HYPOTROCHOID</small><h3>內旋輪線</h3><p>動圓沿定圓內側滾動。</p><span class="tag">選擇內旋 →</span></div></button>
-<button class="choice" id="outerChoice" onclick="selectType('epi')"><canvas id="outerCanvas" width="500" height="500" aria-label="外旋示意"></canvas><div><small>EPITROCHOID</small><h3>外旋輪線</h3><p>動圓沿定圓外側滾動。</p><span class="tag">選擇外旋 →</span></div></button>
-</section>
-<section class="screen" id="screen-4">
-<div class="heading"><span class="kicker">STEP 02 / PETAL COUNT</span><h2>決定花瓣數量</h2><p class="lead">輸入 2–12 的整數，觀察基本圖案。</p></div>
-<div class="panel"><span class="tag" id="selectedType"></span><div class="number-row"><label for="petalInput">目標花瓣數<br><span class="note">PETALS</span></label><input class="number-input" id="petalInput" type="number" min="2" max="12" step="1" value="6" oninput="updatePetalPreview()"></div><p id="errorMsg" class="error" role="alert"></p></div>
-<div class="art compact"><canvas id="petalCanvas" width="800" height="800" aria-label="花瓣數預覽"></canvas><div class="art-meta"><span>LIVE PREVIEW</span><span id="petalMeta"></span></div></div><p class="note">下一頁可比較所有有效閉合圈數。大齒輪最多 240 齒。</p>
-</section>
-<section class="screen" id="screen-5">
-<div class="heading"><span class="kicker">STEP 03 / GEOMETRIC STRUCTURE</span><h2>選擇交疊樣式</h2><p class="lead" id="galleryIntro"></p></div>
-<p class="note" id="galleryNote"></p><div class="gallery" id="gallery"></div>
-<p class="note">樣式固定以 50% 圓弧程度及共同比例繪製；選中的卡片略為放大。下一頁可自由調整。閉合圈數不等於視覺層數。</p>
-</section>
-<section class="screen" id="screen-6">
-<div class="heading"><span class="kicker">STEP 04 / CURVE SHAPE</span><h2>雕塑花瓣的輪廓</h2><p class="lead" id="previewType"></p></div>
-<div class="art compact"><canvas id="previewCanvas" width="900" height="900" aria-label="圓弧程度預覽"></canvas><div class="art-meta"><span>LIVE GEOMETRY</span><span id="previewMeta"></span></div></div>
-<div class="switch"><button id="fullBtn" onclick="setPreview('full')">完整圖形</button><button id="tipBtn" onclick="setPreview('tip')">尖端放大</button></div>
-<div class="panel control"><div class="value-row"><label for="shapeSlider">尖端圓弧程度</label><span class="value" id="shapeValue"></span></div><input id="shapeSlider" type="range" min="0" max="100" step="1" value="50" oninput="setRoundness(this.value)"><div class="range-label"><span>較尖 / SHARP</span><span>圓弧 / ROUND</span></div></div><p class="note" id="previewNote"></p>
-</section>
-<section class="screen" id="screen-7">
-<div class="heading"><span class="kicker">YOUR DESIGN / GEOMETRIC ART</span><h2>你的專屬幾何作品</h2><p class="lead" id="finalType"></p></div>
-<div class="art"><canvas id="finalCanvas" width="1000" height="1000" aria-label="最終幾何圖形"></canvas><div class="art-meta"><span>FINAL DESIGN</span><span id="finalMeta"></span></div></div><div class="metrics" id="metrics"></div><p class="note" id="finalNote"></p>
-</section>
-<section class="screen" id="screen-8">
-<div class="heading"><span class="kicker">STEP 05 / DIGITAL FABRICATION</span><h2>讓設計成為實體</h2><p class="lead">確認本次設計的模型參數，即可前往 Onshape。</p></div><div class="panel specs" id="modelInfo"></div><p class="note" id="modelNote"></p><button class="btn secondary" onclick="nextScreen(3)">重新設計另一個圖案</button>
-</section>
+<!-- 04 使用方法 -->
+<section class="screen" id="p3"><div class="heading"><span class="kicker">HOW TO USE</span><h2>開始之前</h2><p class="lead">五個設計步驟，從幾何想像到 3D 模型。</p></div><div class="flow"><div class="panel"><h3>01｜選擇旋輪線</h3><p>內旋或外旋。</p></div><div class="panel"><h3>02｜設定花瓣數</h3><p>選擇 2～12 瓣。</p></div><div class="panel"><h3>03｜選擇交疊樣式</h3><p>點選縮圖，放大比較不同齒輪比例。</p></div><div class="panel"><h3>04｜調整圓弧程度</h3><p>拖動滑桿，100% 時退化為圓形。</p></div><div class="panel"><h3>05｜生成模型</h3><p>確認作品和參數，開啟 Onshape。</p></div></div><p class="note">預覽為數學模擬；實體效果仍受齒輪間隙及列印精度影響。</p></section>
+<!-- 05 類型 -->
+<section class="screen" id="p4"><div class="heading"><span class="kicker">STEP 01 / CURVE TYPE</span><h2>選擇你的旋輪線</h2><p class="lead">兩種滾動方式，兩種幾何美感。</p></div><button class="choice" id="hypoChoice" onclick="selectType('hypo')"><canvas id="inner" width="500" height="500"></canvas><div><small>HYPOTROCHOID</small><h3>內旋輪線</h3><p>動圓沿定圓內側滾動。</p></div></button><button class="choice" id="epiChoice" onclick="selectType('epi')"><canvas id="outer" width="500" height="500"></canvas><div><small>EPITROCHOID</small><h3>外旋輪線</h3><p>動圓沿定圓外側滾動。</p></div></button></section>
+<!-- 06 花瓣 -->
+<section class="screen" id="p5"><div class="heading"><span class="kicker">STEP 02 / PETAL COUNT</span><h2>決定花瓣數量</h2></div><div class="panel"><div class="value-row"><label for="petalInput">目標花瓣數</label><span class="value" id="petalValue"></span></div><input id="petalInput" type="range" min="2" max="12" value="6" step="1" oninput="setPetals(this.value)"><div class="range-label"><span>2 瓣</span><span>12 瓣</span></div></div><div class="art"><canvas id="petalCanvas" width="800" height="800"></canvas><div class="art-meta"><span>LIVE PREVIEW</span><span>50% ROUNDNESS</span></div></div><p id="petalNote" class="note center"></p></section>
+<!-- 07 交疊圖庫 -->
+<section class="screen gallery-page" id="p6"><div class="heading"><span class="kicker">STEP 03 / GEOMETRIC STRUCTURE</span><h2>選擇交疊樣式</h2><p class="lead" id="galleryIntro"></p></div><div class="gallery-area"><div class="large-preview"><canvas id="largeCanvas" width="900" height="900" aria-label="選取樣式三倍放大"></canvas><strong id="styleName"></strong><p id="styleNote" class="note"></p></div><div class="value-row"><h3>所有交疊樣式</h3><span class="note">點選放大</span></div><div class="gallery" id="gallery"></div></div><p class="note center">固定 50% 圓弧比較；下一頁可自由調整。</p></section>
+<!-- 08 圓弧程度 -->
+<section class="screen" id="p7"><div class="heading"><span class="kicker">STEP 04 / CURVE SHAPE</span><h2>雕塑花瓣的輪廓</h2><p class="lead" id="previewType"></p></div><div class="art"><canvas id="previewCanvas" width="900" height="900"></canvas><div class="art-meta"><span>LIVE GEOMETRY</span><span id="previewMeta"></span></div></div><div class="switch"><button id="fullBtn" onclick="setPreview('full')">完整圖形</button><button id="tipBtn" onclick="setPreview('tip')">尖端放大</button></div><div class="panel"><div class="value-row"><label for="shapeSlider">圓弧程度</label><span class="value" id="shapeValue"></span></div><input id="shapeSlider" type="range" min="0" max="100" value="50" step="1" oninput="setRoundness(this.value)"><div class="range-label"><span>較尖銳</span><span>較圓滑</span></div></div><p class="note" id="previewNote"></p></section>
+<!-- 09 作品 -->
+<section class="screen" id="p8"><div class="heading"><span class="kicker">YOUR GEOMETRIC ART</span><h2>你的專屬幾何作品</h2><p class="lead" id="finalType"></p></div><div class="art"><canvas id="finalCanvas" width="1000" height="1000"></canvas><div class="art-meta"><span>FINAL DESIGN</span><span id="finalMeta"></span></div></div><div class="metrics" id="metrics"></div><p class="note" id="finalNote"></p></section>
+<!-- 10 齒輪參數 -->
+<section class="screen" id="p9"><div class="heading"><span class="kicker">TECHNICAL SPECIFICATIONS / 01</span><h2>齒輪設計參數</h2></div><div class="art wide-art"><svg viewBox="0 0 280 135" role="img" aria-label="大小齒輪節圓直徑比較"><circle cx="65" cy="62" r="53" fill="none" stroke="#98702f" stroke-width="1.5" stroke-dasharray="3 2"/><circle id="gearDiagram" cx="208" cy="62" r="20" fill="none" stroke="#708b9a" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M12 62H118" stroke="#98702f"/><path id="gearDiameter" stroke="#708b9a"/><g font-size="11" text-anchor="middle" fill="#686458"><text x="65" y="55">R</text><text x="208" y="55">r</text><text x="65" y="130">大定圓</text><text x="208" y="130">小動圓</text></g></svg></div><div class="panel specs" id="gearInfo"></div></section>
+<!-- 11 製造與 Onshape -->
+<section class="screen" id="p10"><div class="heading"><span class="kicker">TECHNICAL SPECIFICATIONS / 02</span><h2>讓設計成為實體</h2></div><div class="panel specs" id="modelInfo"></div><div class="panel center"><p class="kicker">ONSHAPE / DIGITAL FABRICATION</p><p class="lead">將花瓣數、閉合圈數與圓弧程度帶入對應的 3D 模型。</p></div><p class="note" id="modelNote"></p><button class="btn secondary" onclick="showPage(4)">重新設計另一個圖案</button></section>
 </div>
-<footer class="footer"><div class="actions"><button class="btn secondary" id="backBtn" onclick="nextScreen(app.page-1)">← 返回</button><button class="btn" id="nextBtn" onclick="goNext()"></button></div><p class="footer-note">MATHEMATICS · GEOMETRY · FABRICATION</p></footer>
+<footer class="footer"><div class="actions"><button class="btn secondary" id="backBtn" onclick="showPage(app.page-1)">← 返回</button><button class="btn" id="nextBtn" onclick="goNext()"></button></div><p class="footer-note">MATHEMATICS · GEOMETRY · FABRICATION</p></footer>
 </main>
 <script>
-// 兩個 PRO 模型，組態識別名稱依使用者提供的網址。
-const ONSHAPE_URLS={hypo:'https://cad.onshape.com/documents/943cb4a5061b79913d7f652d/w/bc841c36d4c390ccf376274f/e/a842cef1c4d5e0c0a799b917',epi:'https://cad.onshape.com/documents/58177ba373d44707e52e4f04/w/e6adb3e58061ccffed459fcc/e/2b5dbe4e585bd0fc1197a8d3'};
-const MODEL={ringPitchDiameter:110,thickness:3,penDiameter:1,wallThickness:.5,outerClearance:.005,maxTeeth:250};
-const app={type:'hypo',petals:6,loopcount:1,roundness:50,preview:'full',page:0};
+const URLS={hypo:'https://cad.onshape.com/documents/943cb4a5061b79913d7f652d/w/bc841c36d4c390ccf376274f/e/a842cef1c4d5e0c0a799b917',epi:'https://cad.onshape.com/documents/58177ba373d44707e52e4f04/w/e6adb3e58061ccffed459fcc/e/2b5dbe4e585bd0fc1197a8d3'};
+const MODEL={diameter:110,thickness:3,pen:1,wall:.5,clearance:.005,maxTeeth:250};
+const app={type:'hypo',n:6,l:1,v:50,preview:'full',page:0};
 const $=id=>document.getElementById(id);
-function gcd(a,b){while(b){[a,b]=[b,a%b]}return Math.abs(a)}
-function validPetals(n){return Number.isInteger(n)&&n>=2&&n<=12}
-function validLoops(n){return validPetals(n)?Array.from({length:n-1},(_,i)=>i+1).filter(l=>gcd(n,l)===1):[]}
+function gcd(a,b){while(b)[a,b]=[b,a%b];return Math.abs(a)}
+function validLoops(n){return Number.isInteger(n)&&n>=2&&n<=12?Array.from({length:n-1},(_,i)=>i+1).filter(l=>gcd(n,l)===1):[]}
 function typeName(t){return t==='hypo'?'內旋輪線 Hypotrochoid':'外旋輪線 Epitrochoid'}
-// CAD 參數：大齒輪=20N、小齒輪=20L，保留原筆孔公式。
+// 沿用原 CAD 尺寸與筆孔公式。
 function calculate(n,l,v,type){
- const ringTeeth=20*n,gearTeeth=20*l,moduleSize=MODEL.ringPitchDiameter/ringTeeth;
- const gearPitchDiameter=gearTeeth*moduleSize,R=MODEL.ringPitchDiameter/2,r=gearPitchDiameter/2;
- const maxPenOffset=r-1.25*moduleSize-MODEL.penDiameter/2-MODEL.wallThickness;
- const d=maxPenOffset*(1-v/100),divisor=gcd(ringTeeth,gearTeeth);
- const A=type==='hypo'?R-r:R+r+MODEL.outerClearance;
- const k=type==='hypo'?(ringTeeth-gearTeeth)/gearTeeth:(ringTeeth+gearTeeth)/gearTeeth;
- return {n,l,v,type,R,r,d,A,k,ringTeeth,gearTeeth,moduleSize,gearPitchDiameter,maxPenOffset,petals:ringTeeth/divisor,loops:gearTeeth/divisor};
+ const Z=20*n,z=20*l,m=MODEL.diameter/Z,R=MODEL.diameter/2,r=z*m/2;
+ const maxD=r-1.25*m-MODEL.pen/2-MODEL.wall,d=maxD*(1-v/100);
+ const A=type==='hypo'?R-r:R+r+MODEL.clearance,k=type==='hypo'?(Z-z)/z:(Z+z)/z;
+ return {n,l,v,type,Z,z,m,R,r,maxD,d,A,k};
 }
-function current(){return calculate(app.petals,app.loopcount,app.roundness,app.type)}
-function isCircle(p){return Math.abs(p.d)<1e-10}
-function drawLoops(p){return isCircle(p)?1:p.loops}
-function pointAt(t,p){return {x:p.A*Math.cos(t)+(p.type==='hypo'?1:-1)*p.d*Math.cos(p.k*t),y:p.A*Math.sin(t)-p.d*Math.sin(p.k*t)}}
-function drawFull(canvas,p,bound=p.A+Math.abs(p.d)){
+function current(){return calculate(app.n,app.l,app.v,app.type)}
+function circle(p){return Math.abs(p.d)<1e-10}
+function loops(p){return circle(p)?1:p.l}
+function point(t,p){return {x:p.A*Math.cos(t)+(p.type==='hypo'?1:-1)*p.d*Math.cos(p.k*t),y:p.A*Math.sin(t)-p.d*Math.sin(p.k*t)}}
+function draw(canvas,p,bound=p.A+Math.abs(p.d),guides=true){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,rad=Math.min(w,h)*.43,s=rad/Math.max(bound,.001);
- ctx.clearRect(0,0,w,h);ctx.save();ctx.strokeStyle='#b7b1a5';ctx.lineWidth=1;ctx.setLineDash([3,7]);
- for(const f of [.33,.66,1]){ctx.beginPath();ctx.arc(w/2,h/2,rad*f,0,2*Math.PI);ctx.stroke()}ctx.restore();
- ctx.strokeStyle='#98702f';ctx.lineWidth=w*.0035;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
- const steps=Math.max(3000,450*p.petals);
- for(let i=0;i<=steps;i++){const q=pointAt(2*Math.PI*drawLoops(p)*i/steps,p);const x=w/2+s*q.x,y=h/2-s*q.y;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke();
+ ctx.clearRect(0,0,w,h);
+ if(guides){ctx.save();ctx.strokeStyle='#b7b1a5';ctx.lineWidth=w*.0015;ctx.setLineDash([w*.004,w*.009]);for(const f of [.33,.66,1]){ctx.beginPath();ctx.arc(w/2,h/2,rad*f,0,2*Math.PI);ctx.stroke()}ctx.restore()}
+ ctx.strokeStyle='#98702f';ctx.lineWidth=w*(w<=240?.014:.006);ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();const steps=Math.max(3000,450*p.n);
+ for(let i=0;i<=steps;i++){const q=point(2*Math.PI*loops(p)*i/steps,p),x=w/2+s*q.x,y=h/2-s*q.y;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke();
 }
 function drawTip(canvas,p){
- const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- const t0=p.type==='hypo'?0:Math.PI*p.loops/p.petals,half=.65*Math.PI*p.loops/p.petals;
- const tip=pointAt(t0,p),angle=Math.PI/2-Math.atan2(tip.y,tip.x),c=Math.cos(angle),s=Math.sin(angle);
- const pts=Array.from({length:801},(_,i)=>{const q=pointAt(t0-half+2*half*i/800,p);return {x:c*q.x-s*q.y,y:s*q.x+c*q.y}});
- const xs=pts.map(q=>q.x),ys=pts.map(q=>q.y),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys);
- const scale=Math.min(w*.84/Math.max(hiX-loX,1e-9),h*.84/Math.max(hiY-loY,1e-9));
- ctx.clearRect(0,0,w,h);ctx.strokeStyle='#98702f';ctx.lineWidth=w*.006;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
- pts.forEach((q,i)=>{const x=w/2+scale*(q.x-(loX+hiX)/2),y=h/2-scale*(q.y-(loY+hiY)/2);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,t0=p.type==='hypo'?0:Math.PI*p.l/p.n,half=.65*Math.PI*p.l/p.n;
+ const tip=point(t0,p),a=Math.PI/2-Math.atan2(tip.y,tip.x),c=Math.cos(a),s=Math.sin(a);
+ const pts=Array.from({length:801},(_,i)=>{const q=point(t0-half+2*half*i/800,p);return {x:c*q.x-s*q.y,y:s*q.x+c*q.y}});
+ const xs=pts.map(q=>q.x),ys=pts.map(q=>q.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),scale=Math.min(w*.84/Math.max(x1-x0,1e-9),h*.84/Math.max(y1-y0,1e-9));
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='#98702f';ctx.lineWidth=w*.006;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();pts.forEach((q,i)=>{const x=w/2+scale*(q.x-(x0+x1)/2),y=h/2-scale*(q.y-(y0+y1)/2);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
 }
-function selectType(t){app.type=t;nextScreen(4)}
-function updatePetalPreview(){
- const n=Number($('petalInput').value),c=$('petalCanvas');
- if(!validPetals(n)){$('errorMsg').textContent='請輸入 2 到 12 之間的整數';c.getContext('2d').clearRect(0,0,c.width,c.height);$('petalMeta').textContent='INVALID INPUT';return}
- $('errorMsg').textContent='';const l=validLoops(n).includes(app.loopcount)?app.loopcount:1;
- drawFull(c,calculate(n,l,app.roundness,app.type));$('petalMeta').textContent=n+' PETALS';
+// 固定手機畫面，不靠裁切隱藏內容；短螢幕將當頁內容等比例縮小。
+function fit(){const c=$('content'),s=$('p'+app.page),cs=getComputedStyle(c),available=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);s.style.transform=`scale(${Math.max(.01,Math.min(1,available/Math.max(s.offsetHeight,1)))})`}
+function selectType(t){app.type=t;for(const k of ['hypo','epi']){$(k+'Choice').classList.toggle('selected',k===t);$(k+'Choice').setAttribute('aria-pressed',String(k===t))}fit()}
+function setPetals(value){const n=Number(value);if(!validLoops(n).length)return;if(n!==app.n)app.l=1;app.n=n;$('petalInput').value=n;$('petalValue').textContent=n+' 瓣';draw($('petalCanvas'),calculate(n,1,50,app.type));$('petalNote').textContent=`下一頁共有 ${validLoops(n).length} 種可選樣式。`;fit()}
+// 所有縮圖和大圖一律以 50% 計算，且使用相同比例尺。
+function drawGallery(){const ls=validLoops(app.n),ps=ls.map(l=>calculate(app.n,l,50,app.type)),bound=Math.max(...ps.map(p=>p.A+p.d));
+ $('galleryIntro').textContent=`${app.n} 瓣・${ls.length} 種樣式・固定 50% 圓弧`;
+ $('gallery').innerHTML=ls.map((l,i)=>`<button class="style-card${l===app.l?' selected':''}" aria-label="樣式 ${i+1}，${l} 圈組態" aria-pressed="${l===app.l}" onclick="selectLoop(${l})"><canvas id="tile${l}" width="240" height="240"></canvas><span>${l===app.l?'✓ ':''}${String(i+1).padStart(2,'0')}</span></button>`).join('');
+ ps.forEach(p=>draw($('tile'+p.l),p,bound,false));updateLarge();
 }
-function confirmPetals(){const n=Number($('petalInput').value);if(!validPetals(n)){updatePetalPreview();return}if(n!==app.petals)app.loopcount=1;app.petals=n;if(!validLoops(n).includes(app.loopcount))app.loopcount=1;nextScreen(5)}
-// 交疊圖案只列出互質組合；同頁圖案使用共同比例尺。
-function drawGallery(){
- const options=validLoops(app.petals),ps=options.map(l=>calculate(app.petals,l,50,app.type));
- const bound=Math.max(...ps.map(p=>p.A+Math.abs(p.d)));
- $('galleryIntro').textContent=`${app.petals} 瓣・${options.length} 種有效齒輪比例。點選你喜歡的圖案。`;
- $('galleryNote').textContent=`已選擇 ${app.loopcount} 圈組態 · 下一頁可調整圓弧程度。`;
- $('gallery').innerHTML=ps.map((p,i)=>`<button class="style-card${p.l===app.loopcount?' selected':''}" aria-pressed="${p.l===app.loopcount}" onclick="selectLoop(${p.l})"><canvas id="style-${p.l}" width="400" height="400" aria-label="${p.l} 圈組態預覽"></canvas><span class="style-title">樣式 ${String(i+1).padStart(2,'0')}<span class="selection-mark" aria-hidden="true">✓ 已選擇</span></span><small>${p.l} 圈組態 · ${p.gearTeeth} 齒</small></button>`).join('');
- ps.forEach(p=>drawFull($('style-'+p.l),p,bound));
-}
-function selectLoop(l){
- if(!validLoops(app.petals).includes(l))return;
- app.loopcount=l;
- // 只更新選取狀態，保留捲動位置、焦點及各圖的固定 50% 預覽。
- $('gallery').querySelectorAll('.style-card').forEach(card=>{
-  const selected=card.querySelector('canvas').id==='style-'+l;
-  card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected));
- });
- $('galleryNote').textContent=`已選擇 ${l} 圈組態 · 下一頁可調整圓弧程度。`;
-}
-function setRoundness(v){app.roundness=Number(v);$('shapeSlider').value=v;if(app.page===6)drawPreview()}
+function updateLarge(){const ls=validLoops(app.n),ps=ls.map(l=>calculate(app.n,l,50,app.type)),bound=Math.max(...ps.map(p=>p.A+p.d)),c=$('largeCanvas');draw(c,calculate(app.n,app.l,50,app.type),bound,false);c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');$('styleName').textContent='樣式 '+String(ls.indexOf(app.l)+1).padStart(2,'0');$('styleNote').textContent=`${app.l} 圈閉合・小動圓 ${20*app.l} 齒`;fit()}
+function selectLoop(l){if(!validLoops(app.n).includes(l))return;app.l=l;validLoops(app.n).forEach((q,i)=>{const b=$('tile'+q).parentElement;b.classList.toggle('selected',q===l);b.setAttribute('aria-pressed',String(q===l));b.querySelector('span').textContent=(q===l?'✓ ':'')+String(i+1).padStart(2,'0')});updateLarge()}
+function setRoundness(v){app.v=Number(v);drawPreview()}
 function setPreview(mode){app.preview=mode;drawPreview()}
-function drawPreview(){
- const p=current();$('previewType').textContent=typeName(p.type)+' · '+p.n+' 瓣 · '+p.l+' 圈組態';$('shapeValue').textContent=p.v+'%';
- $('fullBtn').classList.toggle('selected',app.preview==='full');$('tipBtn').classList.toggle('selected',app.preview==='tip');
- if(app.preview==='tip'&&!isCircle(p))drawTip($('previewCanvas'),p);else drawFull($('previewCanvas'),p);
- $('previewMeta').textContent=app.preview==='tip'&&!isCircle(p)?'TIP DETAIL':'FULL CURVE';
- $('previewNote').textContent=isCircle(p)?'筆孔位於中心，圖形退化為圓形。':app.preview==='tip'?'擷取理論曲線的徑向最外端並等比例放大。':`${p.petals} 瓣・完整圖形需公轉 ${p.loops} 圈。`;
-}
-function drawFinal(){const p=current();drawFull($('finalCanvas'),p);$('finalType').textContent=typeName(p.type);$('finalMeta').textContent=isCircle(p)?'CIRCLE':p.n+' PETALS';$('metrics').innerHTML=[['目標花瓣數',p.n+' 瓣'],['圓弧程度',p.v+'%'],['閉合所需圈數',drawLoops(p)+' 圈'],['筆孔偏移 (mm)',p.d.toFixed(3)]].map(([a,b])=>`<div class="metric"><span>${a}</span><strong>${b}</strong></div>`).join('');$('finalNote').textContent=isCircle(p)?'100% 時圖形退化為圓形。':'此為依節圓尺寸與筆孔偏移量計算的理論圖案。'}
-function drawSpecs(){
- const p=current(),mm=x=>x.toFixed(3)+' mm';
- const rows=[['旋輪線類型',p.type==='hypo'?'內旋':'外旋'],['目標花瓣數',p.n+' 瓣'],['閉合圈數組態',p.l+' 圈'],['實際閉合所需圈數',drawLoops(p)+' 圈'],['圓弧程度',p.v+'%'],['大定圓齒數',p.ringTeeth+' 齒'],['小動圓齒數',p.gearTeeth+' 齒'],['齒輪模數',mm(p.moduleSize)],['大定圓節圓直徑',mm(2*p.R)],['小動圓節圓直徑',mm(2*p.r)],['筆孔偏移量',mm(p.d)],['理論中心距（含補償）',mm(p.A)],['齒輪厚度',mm(MODEL.thickness)],['筆孔直徑',mm(MODEL.penDiameter)],['保留壁厚',mm(MODEL.wallThickness)]];
- if(p.type==='epi')rows.push(['中心距補償',mm(MODEL.outerClearance)]);
- $('modelInfo').innerHTML=rows.map(([a,b])=>`<div class="info-row"><span>${a}</span><strong>${b}</strong></div>`).join('');
- $('modelNote').textContent=isCircle(p)?'中心筆孔是否正常建模仍須確認。':'理論參數不等於實際嚙合或列印驗證；請檢查模型。';
-}
-const labels=['探索 SPIRO LAB →','查看使用說明 →','開始設計 →','確認類型 →','確認數量 →','確認樣式 →','完成設計 →','查看模型參數 →','生成 Onshape 模型 ↗'];
-function nextScreen(i){
- if(i<0||i>8)return;app.page=i;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+i));
- $('pageNo').textContent=String(i+1).padStart(2,'0')+' / 09';$('progress').innerHTML=Array.from({length:9},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');$('backBtn').hidden=i===0;$('nextBtn').textContent=labels[i];
- if(i===3){$('innerChoice').classList.toggle('selected',app.type==='hypo');$('outerChoice').classList.toggle('selected',app.type==='epi')}
- if(i===4){$('selectedType').textContent=typeName(app.type);updatePetalPreview()}
- if(i===5)drawGallery()
- if(i===6){$('shapeSlider').value=app.roundness;drawPreview()}
- if(i===7)drawFinal();if(i===8)drawSpecs();$('content').scrollTop=0;
-}
-function goNext(){if(app.page===4){confirmPetals();return}if(app.page===5)app.preview='full';if(app.page===8){openOnshape();return}nextScreen(app.page+1)}
-// 使用 Onshape 已確認的三個 configuration 鍵名。
-function buildOnshapeURL(type,n,l,v){const url=new URL(ONSHAPE_URLS[type]);url.searchParams.set('configuration',`loopcount=${l.toFixed(1)};petals=${n.toFixed(1)};roundness=${v.toFixed(1)}`);url.searchParams.set('renderMode','0');return url.toString()}
-function openOnshape(){
- const {type,petals:n,loopcount:l,roundness:v}=app,p=current();
- if(!validPetals(n)||!validLoops(n).includes(l)||!Number.isInteger(v)||v<0||v>100||p.ringTeeth>MODEL.maxTeeth||p.gearTeeth>MODEL.maxTeeth||!Number.isFinite(p.d)||p.maxPenOffset<0||p.d<0){alert('參數超出有效範圍，請返回重新設定。');return}
- if(isCircle(p)&&!confirm('100% 時曲線退化為圓形，中心筆孔仍需確認。是否繼續？'))return;
- window.open(buildOnshapeURL(type,n,l,v),'_blank','noopener');
-}
-$('petalInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&app.page===4)confirmPetals()});
-$('logoPath').setAttribute('d',Array.from({length:601},(_,i)=>{const t=2*Math.PI*i/600;return `${i?'L':'M'}${24+14*Math.cos(t)+6*Math.cos(5*t)},${24+14*Math.sin(t)-6*Math.sin(5*t)}`}).join(' ')+'Z');
-drawFull($('heroCanvas'),calculate(11,4,13,'hypo'));drawFull($('innerCanvas'),calculate(7,3,15,'hypo'));drawFull($('outerCanvas'),calculate(7,3,15,'epi'));nextScreen(0);
+function drawPreview(){const p=current(),tip=app.preview==='tip'&&!circle(p);$('shapeSlider').value=p.v;$('shapeValue').textContent=p.v+'%';$('previewType').textContent=typeName(p.type)+'・'+p.n+' 瓣・'+p.l+' 圈組態';$('fullBtn').classList.toggle('selected',!tip);$('tipBtn').classList.toggle('selected',tip);$('tipBtn').disabled=circle(p);$('previewMeta').textContent=tip?'TIP DETAIL':'FULL CURVE';tip?drawTip($('previewCanvas'),p):draw($('previewCanvas'),p);$('previewNote').textContent=circle(p)?'筆孔位於中心，圖形退化為圓形。':tip?'擷取曲線最外端並等比例放大。':`完整圖形需公轉 ${p.l} 圈；閉合圈數不等於視覺層數。`;fit()}
+function drawFinal(){const p=current();draw($('finalCanvas'),p);$('finalType').textContent=typeName(p.type);$('finalMeta').textContent=circle(p)?'CIRCLE':p.n+' PETALS';$('metrics').innerHTML=[['目標花瓣',p.n+' 瓣'],['圓弧程度',p.v+'%'],['閉合圈數',loops(p)+' 圈'],['筆孔偏移',p.d.toFixed(3)+' mm']].map(([a,b])=>`<div class="metric"><span>${a}</span><strong>${b}</strong></div>`).join('');$('finalNote').textContent=circle(p)?'100% 時為圓形，不再具有可辨識的花瓣。':'此為依節圓尺寸與筆孔偏移計算的理論圖案。'}
+const mm=x=>x.toFixed(3)+' mm';
+function rows(id,data){$(id).innerHTML=data.map(([a,b])=>`<div class="info-row"><span>${a}</span><strong>${b}</strong></div>`).join('')}
+function drawSpecs(){const p=current(),r=53*p.r/p.R;$('gearDiagram').setAttribute('r',r);$('gearDiameter').setAttribute('d',`M${208-r} 62H${208+r}`);rows('gearInfo',[['大定圓齒數',p.Z+' 齒'],['小動圓齒數',p.z+' 齒'],['齒輪模數',mm(p.m)],['大定圓節圓直徑',mm(2*p.R)],['小動圓節圓直徑',mm(2*p.r)],['中心距（含補償）',mm(p.A)]]);rows('modelInfo',[['齒輪厚度',mm(MODEL.thickness)],['筆孔直徑',mm(MODEL.pen)],['筆孔偏移',mm(p.d)],['保留壁厚',mm(MODEL.wall)],...(p.type==='epi'?[['中心距補償',mm(MODEL.clearance)]]:[]),['閉合圈數組態',p.l+' 圈']]);$('modelNote').textContent=circle(p)?'中心筆孔能否正常建模仍須確認。':'實際製造前請確認齒輪嚙合及列印精度。'}
+const labels=['探索 SPIRO LAB →','探索數學原理 →','查看使用說明 →','開始設計 →','確認類型 →','確認數量 →','確認樣式 →','完成設計 →','查看齒輪參數 →','查看製造參數 →','生成 Onshape 模型 ↗'];
+function showPage(i){if(i<0||i>=labels.length)return;app.page=i;document.querySelectorAll('.screen').forEach((s,j)=>s.classList.toggle('active',i===j));$('pageNo').textContent=String(i+1).padStart(2,'0')+' / 11';$('progress').innerHTML=labels.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');$('backBtn').hidden=i===0;$('nextBtn').textContent=labels[i];if(i===4)selectType(app.type);if(i===5)setPetals(app.n);if(i===6)drawGallery();if(i===7)drawPreview();if(i===8)drawFinal();if(i===9||i===10)drawSpecs();fit()}
+function goNext(){if(app.page===10){openOnshape();return}if(app.page===6)app.preview='full';showPage(app.page+1)}
+function buildURL(type,n,l,v){const url=new URL(URLS[type]);url.searchParams.set('configuration',`loopcount=${l.toFixed(1)};petals=${n.toFixed(1)};roundness=${v.toFixed(1)}`);url.searchParams.set('renderMode','0');return url.toString()}
+function openOnshape(){const p=current();if(!validLoops(p.n).includes(p.l)||!Number.isInteger(p.v)||p.v<0||p.v>100||p.Z>MODEL.maxTeeth||p.z>MODEL.maxTeeth||p.maxD<0||!Number.isFinite(p.d)){alert('參數不在有效範圍。');return}if(circle(p)&&!confirm('100% 時圖形為圓形，中心筆孔仍須確認。是否繼續？'))return;window.open(buildURL(p.type,p.n,p.l,p.v),'_blank','noopener')}
+// 介紹頁及品牌圖案。
+function pathOf(fn,steps=800){return Array.from({length:steps+1},(_,i)=>{const p=fn(i/steps);return `${i?'L':'M'}${p[0]},${p[1]}`}).join(' ')+'Z'}
+$('logo').setAttribute('d',pathOf(u=>{const t=2*Math.PI*u;return [24+14*Math.cos(t)+6*Math.cos(5*t),24+14*Math.sin(t)-6*Math.sin(5*t)]}));
+$('introCurve').setAttribute('d',pathOf(u=>{const t=6*Math.PI*u;return [55+5.8*(4*Math.cos(t)+2.8*Math.cos(4*t/3)),43-5.8*(4*Math.sin(t)-2.8*Math.sin(4*t/3))]}));
+function gearPath(cx,cy,r,n){return pathOf(u=>{const t=2*Math.PI*u,q=r+1.5*Math.cos(n*t);return [cx+q*Math.cos(t),cy+q*Math.sin(t)]},n*20)}
+$('bigGear').setAttribute('d',gearPath(244,43,34,40)+' '+gearPath(244,43,25,40));$('bigGear').setAttribute('fill-rule','evenodd');$('smallGear').setAttribute('d',gearPath(244,43,14,20));
+$('mathCurve').setAttribute('d',pathOf(u=>{const t=4*Math.PI*u,s=71/7;return [140+s*(5*Math.cos(t)+1.6*Math.cos(2.5*t)),80-s*(5*Math.sin(t)-1.6*Math.sin(2.5*t))]},1600));
+draw($('hero'),calculate(11,4,20,'hypo'));draw($('inner'),calculate(7,3,40,'hypo'));draw($('outer'),calculate(7,3,40,'epi'));
+window.addEventListener('resize',fit);if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);showPage(0);
 </script>
 </body>
 </html>
